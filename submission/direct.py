@@ -87,6 +87,13 @@ if __name__=='__main__':
     crossing=brentq(lambda p:pm(p)-pm(0)+.003,0,.01,xtol=1e-15)
     assert abs(crossing-threshold)<1e-12 and abs(pm(0)-a)<1e-12
     print("contour: power, crossing",pm(0),crossing)
+    def no_background(p):
+        v=k*(1+p)
+        return w@(abs(sum(res/(v-pole) for pole,res in data))**2)/2
+    pole0=no_background(0)
+    pole_crossing=brentq(lambda p:no_background(p)-pole0+.003,0,.01,xtol=1e-15)
+    assert .00839088006<pole_crossing<.00839088008 and .38162<pole0<.38164
+    print("principal parts alone: power, first crossing, ratio",pole0,pole_crossing,pole_crossing/crossing)
     # A lossless permittivity change in direct contact with a lossy sphere.
     # Solve the four matching equations independently of the volume identity.
     worst=0.

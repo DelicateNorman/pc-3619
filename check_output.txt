@@ -2,6 +2,8 @@ pole [1.39570089643 +/- 1.61e-13] + [-0.284083180130 +/- 2.65e-13]j residue [-0.
 pole [3.01487362544 +/- 1.48e-12] + [-0.442062091363 +/- 1.02e-14]j residue [0.145451370887 +/- 4.83e-13] + [0.227063377020 +/- 3.38e-13]j
 baseline [0.40267002305103 +/- 7.76e-16] threshold strictly inside [0.00665267768000 +/- 1e-19] [0.00665267769000 +/- 1e-19]
 power from principal parts alone [0.381630872208 +/- 4.79e-13]
+principal parts alone: first crossing strictly between [0.00839088006000 +/- 1e-18] [0.00839088008000 +/- 1e-18]
+rejected full-response bracket for pole-only test
 Taylor amplitude remainder [1.9983e-18 +/- 2.06e-24]
 geometry-uniform test at [1.0000e-11 +/- 3e-20] power bound [0.002482078 +/- 1.39e-10]
 rejected four altered certificates
@@ -13,4 +15,5 @@ volume reaction error 3 5.09961496392658e-16
 volume reaction error 3.4 2.227212004505268e-16
 QNM plus contour max grid discrepancy 1.6726459590041447e-14
 contour: power, crossing 0.4026700230510363 0.006652677684527269
+principal parts alone: power, first crossing, ratio 0.3816308722084824 0.00839088006739545 1.2612786107030067
 ten lossless contact checks, maximum reaction error 3.0250110585857424e-15

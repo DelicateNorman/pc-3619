@@ -77,6 +77,23 @@ pole_power=power(0,selected)
 check(arb("0.38162")<pole_power and pole_power<arb("0.38164"))
 check(arb("0.40266")<p0 and p0<arb("0.40268"))
 print("power from principal parts alone",pole_power.str(12))
+# With no contour background the endpoint term is positive. Enclose
+# d(t*P)/dt between 0 and P(0)/1.01; hence t*P>=P(0) and P'<0.
+for j in range(2048):
+    t=1+arb(2*j+1,1)/(2*2048*100)
+    slope=(b*abs(selected(t*b))**2-a*abs(selected(t*a))**2)/(b-a)
+    check(slope>0 and slope<pole_power/arb('1.01'))
+def truncated_bracket(l,h):
+    check(pole_power-power(l,selected)<arb('0.003'))
+    check(pole_power-power(h,selected)>arb('0.003'))
+pl=arb('0.00839088006')
+ph=arb('0.00839088008')
+truncated_bracket(pl,ph)
+check(pl>arb('1.26')*hi and ph<arb('1.27')*lo)
+print("principal parts alone: first crossing strictly between",pl.str(12),ph.str(12))
+try: truncated_bracket(lo,hi)
+except ArithmeticError: print("rejected full-response bracket for pole-only test")
+else: raise ArithmeticError("failed pole-only control")
 rho=arb('1.234')/R
 err=10000*rho**160/(1-rho)
 check(err<arb('1e-17'))

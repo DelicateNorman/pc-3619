@@ -1,12 +1,14 @@
 ---
-title: "A Maxwell detection floor for moving interfaces and contact sensing, with a finite-band pole formula"
+title: "A partial Maxwell bound for moving interfaces and contact sensing"
 author: "Xinglang Zhang and Zhiqing Cui"
 date: "Physics Commons PC-3619"
 ---
 
-# Result and scope
+# Partial result: the best attainable detection limit remains open
 
-We give a positive detection floor and an exact local quasinormal-mode (QNM) formula **for the same experiment**. The floor applies to three-dimensional vacuum scattering by arbitrary measurable arrangements of a fixed finite palette of lossy scalar materials. The perturbation can move all interfaces, add a lossless permittivity profile anywhere including in contact with those interfaces, or do both. There is no area, gap, curvature, feature-size, mode-spacing or quality-factor constraint. A sphere example has two certified poles in the selected expansion disk and a certified finite-band threshold. The bound need not be tight.
+The lower bound is for a fixed channel readout and a prescribed motion or real permittivity change inside the design ball. In the example the certified floor $10^{-11}$ is more than eight orders of magnitude below the sphere threshold $0.00665267768\ldots$. No geometry is shown to approach that floor. Equations (10)–(11) require the full channel amplitude on a contour; they do not yet give a threshold from quasinormal-mode (QNM) data alone.
+
+We give a positive detection floor and a local contour decomposition **for the same experiment**. The floor applies to three-dimensional vacuum scattering by arbitrary measurable arrangements of a fixed finite palette of lossy scalar materials. The perturbation can move all interfaces, add a lossless permittivity profile anywhere including in contact with those interfaces, or do both. There is no area, gap, curvature, feature-size, mode-spacing or quality-factor constraint. A sphere example has two certified poles in the selected expansion disk and a certified finite-band threshold. The bound need not be tight.
 
 We specify the readout and perturbation as allowed by [the problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-003619/). This does not treat every passive medium or shape path. We require positive loss where the unperturbed contrast is nonzero, a prescribed globally regular displacement field for shape motion, and local analytic frequency dependence for the QNM statement. In particular the shape result does not cover topology change, arbitrary independent rearrangements of the materials, or a moving lossless solid in vacuum.
 
@@ -130,13 +132,15 @@ $$
 $$
 The field bounds (7) and (8) yield $2|s_p-s_0|\le B(p)$. Contractivity then gives (3) after averaging. Both transformed tensors in (8) matter even though the physical material has unit permeability.
 
-# Finite-band QNM expression
+# Finite-band Cauchy decomposition with a background
 
 For this part assume the susceptibility functions and $q$ extend analytically in frequency near $I$, in $L^\infty$ for spatial profiles. Fix a state in the small-change interval of (3). In physical coordinates the decomposition $G=-T+K(k)$ is analytic in $k$ with $K(k)$ compact. Indeed on every compact complex frequency set the same cancellation at $r=0$ gives an integrable squared majorant $C/r^2$, also locally for derivatives by Cauchy's estimate. Use a connected open set containing $I$ where the material functions are analytic and $I+Tm$ is invertible. Such a neighborhood exists by the static argument and continuity. Its extent is not inferred from real-frequency passivity alone.
 
 On this set $I-Gm$ factors into an invertible analytic factor and identity minus an analytic compact operator. The analytic Fredholm theorem applies because of real-frequency solvability. The inverse is meromorphic and has finite-rank principal parts. In this application one can see the local reduction by approximating the compact operator at a point in norm by a finite-rank operator. In a neighborhood, invert identity minus the small remainder by a Neumann series and solve the remaining finite matrix system by its determinant. The determinant cannot be identically zero in any such patch along a path from $I$, by continuation across overlapping patches. The scalar $s_p$ therefore has a meromorphic extension. Continue the incoming plane-wave and outgoing integral kernels by their explicit exponentials, keeping $a$ and $\bar b$ fixed. The two factors $c_k$ occur as the analytic product $k^3/(16\pi^2)$. One need not analytically continue a Hilbert adjoint.
 
 A leading negative Laurent coefficient of the electric field at a pole solves the homogeneous outgoing volume equation at that frequency. These are QNM contributions in the analytic continuation sense. Dark modes can drop out of $s_p$. Higher-order poles require the full principal part. This argument does not require a global completeness assertion for outgoing modes.
+
+**Data needed.** Equations (10)–(11) are a Cauchy contour decomposition. To compute the background coefficients $b_m$ in this construction one needs the full $s_p(z)$ on the contour in each state, and the error estimate uses a bound there. The pole locations and principal parts in the disk do not supply this analytic background. Hence this calculation is not a detection-limit prediction from QNM data alone.
 
 **Formula.** On a disk $|z-z_c|\le R_c$ in this domain with pole-free boundary $\Gamma$, take a real subinterval $J$ in $|k-z_c|\le\rho R_c$, $\rho<1$. Write the visible principal parts as $\sum_{\lambda,h}a_{\lambda h}(k-\lambda)^{-h}$. Cauchy's formula with residues gives
 $$
@@ -202,6 +206,18 @@ $$
  tP'(p)=\frac{B|s(tB)|^2-A|s(tA)|^2}{B-A}-P(p) .
 $$
 The numerator is strictly negative over the whole search interval by 2048 subinterval enclosures. Enclosing the threshold differences at both reported endpoints therefore proves the first crossing. Four deliberately altered checks cover wrong pole count, wrong contour bound, wrong crossing bracket and an overstated floor from (3).
+
+**First crossing without the background.** Following the [reviewer's comparison](https://github.com/OpenRSI-Foundation/physics-commons/issues/9157#issuecomment-8106317366), let $s_2$ consist of just the two principal parts in the scaled variable. Use its own power $P_2(0)$ as the baseline for that surrogate. We obtain
+$$
+ 0.00839088006 < D_2 < 0.00839088008,\qquad
+ 1.26 < D_2/D_{\rm det}^{\rm sphere} < 1.27 .
+$$
+To certify **first** crossing one must change the monotonicity argument: the endpoint term now has the opposite sign. In 2048 subintervals the script verifies
+$$
+ 0<\frac{B|s_2(tB)|^2-A|s_2(tA)|^2}{B-A}<P_2(0)/1.01
+ \qquad(1\le t=1+p\le1.01).
+$$
+This is the derivative of $tP_2(t-1)$, so $P_2(p)\ge P_2(0)/1.01$ and consequently $P_2'(p)<0$. Ball quadrature at the two stated endpoints brackets the power drop $0.003$. Using (12) instead as a bracket for the surrogate fails the check. Independent small-loop residue extraction and Gauss quadrature give a threshold ratio of about $1.26128$. Dropping the analytic background is thus materially different from controlling its truncation in (10).
 
 For independent numerical controls the second script solves the matching system using spherical Bessel and Neumann functions, reconstructs (10) by contour quadrature and evaluates (9) separately by volume integration at five frequencies. For the latter, on a sphere at original radius $r$ write the transformed radius as $tr$ and its radial derivative as $w_r$. The tangential metric eigenvalue is $w_r$, the radial one $t^2/w_r$. For the normalized angular mode the squared angular norm of its surface curl is two. The angular electric component is $e$ and the tangential and radial magnetic factors are $(re)'/(ikr)$ and $\sqrt2 e/(ikr)$ up to fixed orientation signs. The reverse illumination is $-a$. This yields the electric and magnetic terms implemented in the script. A second test keeps the interface fixed and adds the real permittivity change $\pm0.001$ in the touching shell $1<r<2$. Four matching conditions at the two radii independently check the lossless contact term of (9). These floating-point comparisons supplement the enclosures.
 
